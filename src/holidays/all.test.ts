@@ -3,7 +3,10 @@ import type { ISODate, Presets } from '../types.ts';
 import * as holidays from './all.ts';
 import { lunarHolidays, solarHolidays } from './rules.ts';
 
-const election = /^(?:제\d+대 ?)?(?:대통령|국회의원|전국동시지방)선거$/;
+const electionName = String.raw`(?:제\d+[대회] )?(?:대통령|국회의원|전국동시지방)선거`;
+const election = new RegExp(`^${electionName}$`);
+// 임시공휴일 or 임시공휴일(<election>); no other reasons yet
+const temporary = new RegExp(`^임시공휴일(?:\\(${electionName}\\))?$`);
 
 describe.each(Object.entries(holidays satisfies Presets as Presets))('%s', (y2XXX, preset) => {
 	const year = Number(y2XXX.slice(1));
@@ -29,7 +32,7 @@ describe.each(Object.entries(holidays satisfies Presets as Presets))('%s', (y2XX
 	it('has well-formed names', () => {
 		for (const names of Object.values(preset)) {
 			expect(names.length).toBeGreaterThan(0);
-			for (const name of names) expect(name).toMatch(/^[0-9가-힣ㆍ()]+(?: [0-9가-힣ㆍ()]+)*$/);
+			for (const name of names) expect(name).toMatch(/^[0-9가-힣·()]+(?: [0-9가-힣·()]+)*$/);
 		}
 	});
 
@@ -42,7 +45,7 @@ describe.each(Object.entries(holidays satisfies Presets as Presets))('%s', (y2XX
 		for (const name of Object.values(preset).flat()) {
 			if (known.has(name)) continue;
 			if (election.test(name)) continue;
-			if (/^임시공휴일(?:\(.+\))?$/.test(name)) continue;
+			if (temporary.test(name)) continue;
 			expect.unreachable(`Unknown name: ${name}`);
 		}
 	});

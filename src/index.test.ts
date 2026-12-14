@@ -17,9 +17,7 @@ describe('isHoliday', () => {
 
 describe('getHolidayNames', () => {
 	it('returns names for a holiday', async () => {
-		await expect(getHolidayNames(new Date('2026-03-01T00:00:00+0900'))).resolves.toEqual([
-			'3ㆍ1절',
-		]);
+		await expect(getHolidayNames(new Date('2026-03-01T00:00:00+0900'))).resolves.toEqual(['3·1절']);
 	});
 
 	it('returns null for a non-holiday', async () => {

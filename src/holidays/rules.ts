@@ -1,6 +1,6 @@
 export const solarHolidays: { month: number; day: number; name: string; since?: number }[] = [
 	{ month: 1, day: 1, name: '1월 1일' },
-	{ month: 3, day: 1, name: '3ㆍ1절' },
+	{ month: 3, day: 1, name: '3·1절' },
 	{ month: 5, day: 1, name: '노동절', since: 2026 },
 	{ month: 5, day: 5, name: '어린이날' },
 	{ month: 6, day: 6, name: '현충일' },
