@@ -66,3 +66,11 @@ const y2026 = await getHolidayPreset('2026');
 	"2026-12-25": ["기독탄신일"],
 }
 ```
+
+동적 `import` 없이 연도별 데이터를 정적으로 불러올 수도 있습니다.
+
+```js
+import { y2026 } from '@hyunbinseo/holidays-kr/all';
+
+'2026-01-01' in y2026; // true
+```

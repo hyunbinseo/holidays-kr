@@ -1,97 +1,92 @@
 # 대한민국의 공휴일
 
-우주항공청에서 발표한 월력요항[^1]을 `csv`, `json`, `ics` 형식으로 가공한 자료입니다. 기념일은 [이곳]에서 확인합니다.
+우주항공청이 관보에 발표하는 월력요항[^1] 기반 대한민국 공휴일·기념일 데이터입니다. 기본 캘린더의 [잘못된 공휴일 정보]와 달리 대체공휴일·임시공휴일·선거일까지 정확히 포함합니다.
+
+API 키 없이 세 가지 형태로 사용할 수 있습니다:
+
+- [공유 캘린더](#공유-캘린더) — 구글, 애플 캘린더 등에서 구독
+- [npm 패키지](#npm-패키지) — 자바스크립트에서 네트워크 요청 없이 공휴일을 조회
+- [데이터 파일 (JSON, CSV, ICS)](#데이터-파일) — 다운로드하거나 HTTP로 요청
 
 [^1]: 월력요항은 달력 제작의 기준이 되는 자료입니다. [천문법]과 [천문법 시행령]에 따라 작성되어 관보에 게재됩니다.
 
 [천문법]: https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%B2%9C%EB%AC%B8%EB%B2%95
 [천문법 시행령]: https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%B2%9C%EB%AC%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9
-[이곳]: ANNIVERSARIES.md
-
-## 제작 동기
-
-- 애플 캘린더 등 - 대체 공휴일 일정 미제공
-- 구글 캘린더 등 - [잘못된 공휴일 정보] 제공
-- [공공 데이터 포털] - XML만 제공, API 키 강제[^2]
-
-[^2]: 회원가입, 본인인증, API 활용 신청을 해야만 사용할 수 있습니다. 비밀 키가 사용되므로 클라이언트 코드에서 사용할 수 없습니다.
-
 [잘못된 공휴일 정보]: https://github.com/hyunbinseo/holidays-kr/discussions/8
-[공공 데이터 포털]: https://www.data.go.kr/data/15012690/openapi.do
-
-## 제공 형식
-
-- [캘린더 구독] - 구글[^3], 애플[^4] 캘린더 등 지원
-- [텍스트 파일] - 웹 호스팅 제공, 다운로드 지원
-- [자바스크립트 패키지] - `ESM` 및 `CJS` 지원
-
-[캘린더 구독]: #공유-캘린더
-[텍스트 파일]: #텍스트-파일
-[자바스크립트 패키지]: https://www.npmjs.com/package/@hyunbinseo/holidays-kr
-
-[^3]: [다른 사람의 Google Calendar 구독하기] 문서를 참고합니다. (링크를 사용하여 공개 캘린더 추가하기)
-
-[^4]: [iCloud 캘린더 구독 사용하기] 문서를 참고합니다.
-
-[다른 사람의 Google Calendar 구독하기]: https://support.google.com/calendar/answer/37100?hl=ko
-[iCloud 캘린더 구독 사용하기]: https://support.apple.com/ko-kr/HT202361
-
-## 주요 특징
-
-- 명칭은 [공휴일에 관한 법률]을 따릅니다. (기독탄신일 등)
-- 공휴일이 아닌 국경일은 포함하지 않습니다. (2025년까지의 제헌절 등)
-- 지방 공휴일은 포함하지 않습니다. (4·3희생자추념일 등)
-- 제공되는 `csv` 파일은 [Google 캘린더 형식]을 따릅니다.
-- 제공되는 `ics` 파일은 iCalendar 표준을 따릅니다.
-
-[공휴일에 관한 법률]: https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B3%B5%ED%9C%B4%EC%9D%BC%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0
-[Google 캘린더 형식]: https://support.google.com/calendar/answer/37118?hl=ko
 
 ## 공유 캘린더
 
-`https://holidays.hyunbin.page/basic.ics` 주소로 새로운 캘린더를 구독합니다.
+구글[^2], 애플[^3] 캘린더 등에서 아래 주소를 구독합니다.
 
-> [!WARNING]
-> 위 주소를 직접 공유하는 것을 금합니다. [holidays.hyunbin.page]를 공유합니다.
+| 캘린더 | 구독 주소                                               |
+| ------ | ------------------------------------------------------- |
+| 공휴일 | `https://holidays.hyunbin.page/basic.ics`               |
+| 기념일 | `https://holidays.hyunbin.page/anniversaries/basic.ics` |
 
-[holidays.hyunbin.page]: https://holidays.hyunbin.page/
+[^2]: [다른 사람의 Google Calendar 구독하기]의 '링크를 사용하여 공개 캘린더 추가하기'를 참고합니다. 변경사항이 반영되기까지 최대 12시간이 걸릴 수 있습니다.
 
-> [!NOTE]
-> Google Calendar에 변경사항이 표시되려면 최대 12시간이 걸릴 수 있습니다.
+[^3]: [iCloud 캘린더 구독 사용하기]를 참고합니다.
 
-![iOS 캘린더 앱에서의 '구독 캘린더 추가' 과정](https://github.com/hyunbinseo/holidays-kr/assets/47051820/e623cfd9-bf66-4ad0-ac5b-5a380f4ea2fe)
+[다른 사람의 Google Calendar 구독하기]: https://support.google.com/calendar/answer/37100?hl=ko
+[iCloud 캘린더 구독 사용하기]: https://support.apple.com/ko-kr/102301
 
-## 텍스트 파일
+## npm 패키지
 
-> [!IMPORTANT]  
-> 2024년 9월 4일 자로 JSON 파일 형식이 변경되었습니다.
+자바스크립트 환경에서는 [`@hyunbinseo/holidays-kr`][npm] 패키지로 네트워크 요청 없이 한국 공휴일 여부와 명칭을 확인할 수 있습니다(기념일 제외). 의존성이 없는 ESM 패키지로 타입스크립트 타입을 기본 제공합니다.
 
-```diff
-- "2025-05-05": "어린이날",
-+ "2025-05-05": ["어린이날", "부처님 오신 날"],
+```sh
+pnpm i @hyunbinseo/holidays-kr
 ```
 
-생성된 모든 텍스트 파일은 [public](/public) 디렉터리에 위치합니다.
+`YYYY-MM-DD` 문자열 또는 `Date` 객체를 받습니다.
 
-```
-./public
-├── basic.ics   # 모든 연도 (2018년~)
-├── basic.json  # 모든 연도 (2018년~)
-├── 2018.csv    # 특정 연도
-├── 2018.ics    # 특정 연도
-├── 2018.json   # 특정 연도
-├── 2019.csv
-├── 2019.ics
-├── 2019.json
-├── (하략)
+```js
+import { getHolidayNames, getHolidayPreset, isHoliday } from '@hyunbinseo/holidays-kr';
+
+await isHoliday('2025-05-05'); // true
+await getHolidayNames('2025-05-05'); // ['어린이날', '부처님 오신 날']
+await isHoliday(new Date('2025-12-31T15:00:00Z')); // true (KST 2026-01-01)
+
+const y2026 = await getHolidayPreset('2026');
+y2026['2026-12-25']; // ['기독탄신일']
 ```
 
-위 파일들은 [holidays.hyunbin.page]에 게시되어 있습니다.
+CDN(`esm.sh`, `jsDelivr`, `unpkg`) 불러오기, 정적 `import`, 오류 처리 등은 [패키지 문서](/README.md)를 참고합니다.
 
-```
-# (예시) 다음 파일은
-./public/basic.json
+[npm]: https://www.npmjs.com/package/@hyunbinseo/holidays-kr
 
-# 다음 URL에서 확인할 수 있습니다.
-https://holidays.hyunbin.page/basic.json
+## 데이터 파일
+
+[public](/public) 디렉터리의 모든 파일을 `holidays.hyunbin.page`에서 그대로 제공합니다.
+
+예: <https://holidays.hyunbin.page/2025.json>
+
+```text
+/2025.json                # 공휴일, 특정 연도 (.csv, .ics 제공)
+/basic.json               # 공휴일, 전체 연도 (.ics 제공)
+/anniversaries/2025.json  # 기념일, 특정 연도 (.csv, .ics 제공)
+/anniversaries/basic.json # 기념일, 전체 연도 (.ics 제공)
 ```
+
+- CSV: [Google 캘린더 가져오기 형식], UTF-8 BOM (엑셀 호환)
+- ICS: iCalendar 표준
+- JSON: 날짜별 명칭 배열 (아래 예시)
+
+[Google 캘린더 가져오기 형식]: https://support.google.com/calendar/answer/37118?hl=ko
+
+```jsonc
+// 2025.json
+{ "2025-01-01": ["1월 1일"], /* ... */ "2025-05-05": ["어린이날", "부처님 오신 날"], /* ... */ }
+
+// basic.json (연도별)
+{ "2018": { "2018-01-01": ["1월 1일"], /* ... */ }, /* ... */ }
+```
+
+## 수록 기준
+
+- 공휴일은 2018년부터, 기념일은 2022년부터 월력요항이 발표된 연도까지 수록합니다.
+- 공휴일 명칭은 [공휴일에 관한 법률]을 따릅니다. (예: 기독탄신일)
+- 공휴일이 아닌 국경일은 공휴일에서 제외합니다. (예: 2025년까지의 제헌절)
+- 지방 공휴일은 공휴일에서 제외합니다. (예: 4ㆍ3희생자 추념일, 기념일에는 수록)
+
+[공휴일에 관한 법률]: https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B3%B5%ED%9C%B4%EC%9D%BC%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0
