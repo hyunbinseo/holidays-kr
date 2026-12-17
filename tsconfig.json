@@ -4,7 +4,7 @@
 		"module": "nodenext",
 		"target": "esnext",
 		"lib": ["esnext"],
-		"types": ["node", "tsdown/client"],
+		"types": ["node", "vite-plus/pack/client"],
 
 		// Other Outputs
 		"noEmit": true,

@@ -3,7 +3,7 @@
 	"include": ["src"],
 	"exclude": ["src/**/*.test.*"],
 	"compilerOptions": {
-		"lib": ["es2022"], // sync with tsdown.config.ts's target
-		"types": ["tsdown/client"]
+		"lib": ["es2022"], // sync with vite.config.ts's pack.target
+		"types": ["vite-plus/pack/client"]
 	}
 }

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { createWriteStream, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { format } from 'oxfmt';
+import { format } from 'vite-plus/fmt';
 import type { Presets } from '#src/types.ts';
 
 export const write = async (opts: { presets: Presets; baseDir: string; calendarName: string }) => {

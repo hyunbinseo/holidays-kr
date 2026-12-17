@@ -37,32 +37,29 @@
 		"access": "public"
 	},
 	"scripts": {
-		"prepack": "node --run check && tsdown",
-		"preversion": "node --run check && vitest run",
+		"build": "vp pack",
+		"dev": "vp pack --watch",
+		"test": "vp test",
+		"fmt": "vp fmt",
+		"lint": "vp lint",
+		"check": "vp check && tsc -p tsconfig.lib.json",
+		"prepack": "vp run check && vp run build",
+		"preversion": "vp run check && vp test run",
 		"version": "node cli/scripts/write/all.ts && git add -A public",
 		"postversion": "git push && git push --tags && node cli/scripts/postversion.ts",
-		"check": "tsc && tsc -p tsconfig.lib.json",
-		"fmt": "oxfmt",
-		"fmt:check": "oxfmt --check",
-		"lint": "oxlint",
-		"lint:fix": "oxlint --fix",
-		"test": "vitest"
+		"prepare": "vp config"
 	},
 	"devDependencies": {
 		"@arethetypeswrong/core": "^0.18.5",
 		"@types/node": "^26.6.3",
-		"oxfmt": "^0.70.0",
-		"oxlint": "^1.85.0",
-		"oxlint-tsgolint": "^7.0.2002",
 		"publint": "^0.3.24",
-		"tsdown": "^0.23.0",
 		"typescript": "^7.0.2",
-		"vitest": "^5.0.1"
+		"vite-plus": "catalog:"
 	},
 	"devEngines": {
 		"packageManager": {
 			"name": "pnpm",
-			"version": "12.6.0",
+			"version": "12.29.0",
 			"onFail": "download"
 		},
 		"runtime": {

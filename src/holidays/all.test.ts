@@ -1,4 +1,4 @@
-import { assert, describe, expect, it } from 'vitest';
+import { assert, describe, expect, it } from 'vite-plus/test';
 import type { ISODate, Presets } from '../types.ts';
 import * as holidays from './all.ts';
 import { lunarHolidays, solarHolidays } from './rules.ts';
