@@ -23,12 +23,12 @@ export const write = async (opts: { presets: Presets; baseDir: string; calendarN
 
 	const ics = {
 		header:
-			'BEGIN:VCALENDAR\n' +
-			'VERSION:2.0\n' +
-			'PRODID:-//GitHub@hyunbinseo//holidays-kr//KO\n' +
-			`X-WR-CALNAME:${opts.calendarName}\n` +
-			'X-WR-TIMEZONE:Asia/Seoul\n' +
-			'X-WR-CALDESC:https://github.com/hyunbinseo/holidays-kr\n',
+			'BEGIN:VCALENDAR\r\n' +
+			'VERSION:2.0\r\n' +
+			'PRODID:-//GitHub@hyunbinseo//holidays-kr//KO\r\n' +
+			`X-WR-CALNAME:${opts.calendarName}\r\n` +
+			'X-WR-TIMEZONE:Asia/Seoul\r\n' +
+			'X-WR-CALDESC:https://github.com/hyunbinseo/holidays-kr\r\n',
 		dtStamp: new Date().toISOString().replace(/-|:/g, '').slice(0, 15) + 'Z',
 	};
 
@@ -59,22 +59,22 @@ export const write = async (opts: { presets: Presets; baseDir: string; calendarN
 				const yyyyMMdd = dateString.replaceAll('-', '');
 				const hash = createHash('md5').update(subject).digest('hex');
 				const icsEvent =
-					'BEGIN:VEVENT\n' +
-					`DTSTART;VALUE=DATE:${yyyyMMdd}\n` +
-					`DTSTAMP:${ics.dtStamp}\n` +
-					`UID:${yyyyMMdd}-${hash}\n` +
-					`SUMMARY:${subject}\n` +
-					'CLASS:PUBLIC\n' + // 공개
-					'TRANSP:TRANSPARENT\n' + // !바쁨
-					'END:VEVENT\n';
+					'BEGIN:VEVENT\r\n' +
+					`DTSTART;VALUE=DATE:${yyyyMMdd}\r\n` +
+					`DTSTAMP:${ics.dtStamp}\r\n` +
+					`UID:${yyyyMMdd}-${hash}\r\n` +
+					`SUMMARY:${subject}\r\n` +
+					'CLASS:PUBLIC\r\n' + // 공개
+					'TRANSP:TRANSPARENT\r\n' + // !바쁨
+					'END:VEVENT\r\n';
 				icsStream.write(icsEvent);
 				basicIcsStream.write(icsEvent);
 			}
 		}
-		icsStream.write('END:VCALENDAR\n');
+		icsStream.write('END:VCALENDAR\r\n');
 		icsStream.end();
 	}
 
-	basicIcsStream.write('END:VCALENDAR\n');
+	basicIcsStream.write('END:VCALENDAR\r\n');
 	basicIcsStream.end();
 };
