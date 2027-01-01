@@ -1,7 +1,7 @@
 {
 	"name": "@hyunbinseo/holidays-kr",
 	"version": "5.2027.3",
-	"description": "South Korea's national holidays, based on the official gazette",
+	"description": "South Korea's public holidays, based on the official gazette",
 	"keywords": [
 		"Korean",
 		"holidays",
