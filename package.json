@@ -46,6 +46,7 @@
 		"prepack": "vp run check && vp run build",
 		"preversion": "vp run check && vp test run",
 		"version": "node cli/scripts/write/all.ts && git add -A public",
+		"postversion": "git push && git push --tags",
 		"prepare": "vp config"
 	},
 	"devDependencies": {
